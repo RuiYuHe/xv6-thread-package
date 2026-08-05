@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <rect x="0" y="0" width="1200" height="500" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+  </defs>
+
+  <text x="600" y="24" text-anchor="middle" font-size="16" font-weight="600" fill="#111111">Thread State Transitions</text>
+  <text x="600" y="42" text-anchor="middle" font-size="11" fill="#666666">src/threads.c</text>
+
+  <!-- SIGNAL HANDLER (dashed box), aligned above RUNNING -->
+  <rect x="700" y="70" width="140" height="50" rx="6" fill="#ffffff" stroke="#666666" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="770" y="99" text-anchor="middle" font-size="13" fill="#333333">SIGNAL HANDLER</text>
+
+  <!-- Main states -->
+  <rect x="20" y="210" width="140" height="50" rx="6" fill="#f7f7f7" stroke="#333333" stroke-width="1.5"/>
+  <text x="90" y="240" text-anchor="middle" font-size="13" fill="#111111">CREATED</text>
+
+  <rect x="360" y="210" width="140" height="50" rx="6" fill="#f7f7f7" stroke="#333333" stroke-width="1.5"/>
+  <text x="430" y="240" text-anchor="middle" font-size="13" fill="#111111">RUNNABLE</text>
+
+  <rect x="700" y="210" width="140" height="50" rx="6" fill="#f7f7f7" stroke="#333333" stroke-width="1.5"/>
+  <text x="770" y="240" text-anchor="middle" font-size="13" fill="#111111">RUNNING</text>
+
+  <rect x="1040" y="210" width="140" height="50" rx="6" fill="#f7f7f7" stroke="#333333" stroke-width="1.5"/>
+  <text x="1110" y="240" text-anchor="middle" font-size="13" fill="#111111">EXITED</text>
+
+  <rect x="360" y="360" width="140" height="50" rx="6" fill="#f7f7f7" stroke="#333333" stroke-width="1.5"/>
+  <text x="430" y="390" text-anchor="middle" font-size="13" fill="#111111">SUSPENDED</text>
+
+  <!-- CREATED -> RUNNABLE -->
+  <line x1="160" y1="235" x2="356" y2="235" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="260" y="196" text-anchor="middle" font-size="11" fill="#333333">thread_add_runqueue()</text>
+
+  <!-- RUNNABLE -> RUNNING -->
+  <line x1="500" y1="222" x2="696" y2="222" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="600" y="196" text-anchor="middle" font-size="11" fill="#333333">schedule() + dispatch()</text>
+
+  <!-- RUNNING -> RUNNABLE -->
+  <line x1="700" y1="248" x2="504" y2="248" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="600" y="284" text-anchor="middle" font-size="11" fill="#333333">thread_yield()</text>
+
+  <!-- RUNNING -> EXITED -->
+  <line x1="840" y1="235" x2="1036" y2="235" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="940" y="182" text-anchor="middle" font-size="11" fill="#333333">thread_exit()</text>
+  <text x="940" y="196" text-anchor="middle" font-size="11" fill="#333333">kill() (no handler)*</text>
+
+  <!-- RUNNABLE -> SUSPENDED -->
+  <line x1="410" y1="262" x2="410" y2="356" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="398" y="310" text-anchor="end" font-size="11" fill="#333333">thread_suspend()</text>
+
+  <!-- SUSPENDED -> RUNNABLE -->
+  <line x1="450" y1="358" x2="450" y2="264" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="462" y="310" text-anchor="start" font-size="11" fill="#333333">thread_resume()</text>
+
+  <!-- RUNNING -> SIGNAL HANDLER (dashed) -->
+  <line x1="740" y1="208" x2="740" y2="124" stroke="#666666" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-dashed)"/>
+  <text x="728" y="155" text-anchor="end" font-size="11" fill="#555555">thread_kill()</text>
+  <text x="728" y="169" text-anchor="end" font-size="11" fill="#555555">(handler set)</text>
+
+  <!-- SIGNAL HANDLER -> RUNNING (dashed) -->
+  <line x1="800" y1="122" x2="800" y2="206" stroke="#666666" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-dashed)"/>
+  <text x="812" y="155" text-anchor="start" font-size="11" fill="#555555">handler</text>
+  <text x="812" y="169" text-anchor="start" font-size="11" fill="#555555">returns</text>
+
+  <text x="600" y="460" text-anchor="middle" font-size="11" fill="#666666">solid = normal lifecycle  ·  dashed = signal-handling detour from RUNNING</text>
+  <text x="600" y="478" text-anchor="middle" font-size="10" fill="#888888">* thread_kill() also lands here when the target has no handler registered — see docs/DESIGN.md</text>
+</svg>
