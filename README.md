@@ -8,6 +8,8 @@ This project implements a cooperative user-level threading library for xv6-riscv
 
 Built for the Operating Systems course (CSIE3310) at National Taiwan University, on top of the xv6-riscv teaching kernel. The two files in `src/` (`threads.c`, `threads.h`) are the only code here — the kernel, build system, and course test harness belong to the course and aren't included.
 
+Verified against the course's public test suite: 60/60.
+
 ## Features
 
 - Thread creation, scheduling, and teardown on a circular runqueue
@@ -28,8 +30,9 @@ src/
   threads.c   thread lifecycle, scheduler, signal delivery
   threads.h   struct thread and public API
 docs/
-  DESIGN.md          implementation notes
-  thread-states.svg  state diagram
+  DESIGN.md            implementation notes
+  thread-states.svg    state diagram
+  signal-timeline.svg  deferred signal delivery trace
 ```
 
 ## License

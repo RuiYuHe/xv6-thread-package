@@ -12,6 +12,10 @@ Threads are held in a circular doubly-linked list, with a static `current_thread
 
 ## Deferred signal delivery
 
+![Deferred signal delivery timeline](signal-timeline.svg)
+
+*(Illustrative trace, not the exact output of any test case.)*
+
 Signals are the least trivial part of this design. `thread_kill(t, signo)` does *not* immediately switch to or run anything in `t` — it only records the pending signal (`t->signo = signo`). Delivery happens lazily, the next time `t` reaches `dispatch()`:
 
 - If `t` has a handler registered for that signal, the handler runs on top of `t`'s existing stack (using the same stack-splicing trick as initial bootstrap), and when the handler returns, `t`'s original thread function resumes exactly where it was interrupted.

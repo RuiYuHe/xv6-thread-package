@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <rect x="0" y="0" width="1200" height="460" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+  </defs>
+
+  <text x="600" y="24" text-anchor="middle" font-size="16" font-weight="600" fill="#111111">Deferred Signal Delivery — Illustrative Trace</text>
+  <text x="600" y="42" text-anchor="middle" font-size="11" fill="#666666">cooperative round-robin turns, not wall-clock time</text>
+
+  <!-- lane backgrounds -->
+  <rect x="100" y="70" width="1070" height="80" fill="#fafafa"/>
+  <rect x="100" y="280" width="1070" height="80" fill="#fafafa"/>
+
+  <!-- lane labels -->
+  <text x="60" y="115" text-anchor="middle" font-size="13" font-weight="600" fill="#111111">T1</text>
+  <text x="60" y="215" text-anchor="middle" font-size="13" font-weight="600" fill="#111111">T2</text>
+  <text x="60" y="325" text-anchor="middle" font-size="13" font-weight="600" fill="#111111">T3</text>
+
+  <!-- Turn 1: T1 runs -->
+  <rect x="120" y="82" width="140" height="56" rx="6" fill="#e8e8e8" stroke="#333333" stroke-width="1.5"/>
+  <text x="190" y="115" text-anchor="middle" font-size="12" fill="#111111">runs</text>
+
+  <!-- Turn 2: T2 runs -->
+  <rect x="280" y="182" width="140" height="56" rx="6" fill="#e8e8e8" stroke="#333333" stroke-width="1.5"/>
+  <text x="350" y="215" text-anchor="middle" font-size="12" fill="#111111">runs</text>
+
+  <!-- Turn 3: T3 runs -->
+  <rect x="440" y="292" width="140" height="56" rx="6" fill="#e8e8e8" stroke="#333333" stroke-width="1.5"/>
+  <text x="510" y="325" text-anchor="middle" font-size="12" fill="#111111">runs</text>
+
+  <!-- Turn 4: T1 runs, calls thread_kill(T3) -->
+  <rect x="600" y="82" width="140" height="56" rx="6" fill="#e8e8e8" stroke="#333333" stroke-width="1.5"/>
+  <text x="670" y="115" text-anchor="middle" font-size="12" fill="#111111">runs</text>
+
+  <!-- Turn 5: T2 runs -->
+  <rect x="760" y="182" width="140" height="56" rx="6" fill="#e8e8e8" stroke="#333333" stroke-width="1.5"/>
+  <text x="830" y="215" text-anchor="middle" font-size="12" fill="#111111">runs</text>
+
+  <!-- Turn 6a: T3 signal handler (dashed) -->
+  <rect x="920" y="292" width="80" height="56" rx="6" fill="#ffffff" stroke="#666666" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="960" y="325" text-anchor="middle" font-size="12" fill="#333333">handler</text>
+
+  <!-- Turn 6b: T3 resumes own function -->
+  <rect x="1010" y="292" width="110" height="56" rx="6" fill="#e8e8e8" stroke="#333333" stroke-width="1.5"/>
+  <text x="1065" y="325" text-anchor="middle" font-size="12" fill="#111111">resumes</text>
+  <text x="1065" y="362" text-anchor="middle" font-size="10" fill="#666666">yield() / exit()</text>
+
+  <!-- deferred delivery connector: T1's kill() call at turn 4 -> handler at turn 6a -->
+  <circle cx="670" cy="142" r="3" fill="#333333"/>
+  <path d="M 670,142 L 670,265 L 960,265 L 960,288" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-dashed)"/>
+  <text x="686" y="158" text-anchor="start" font-size="10" fill="#333333">kill(T3, signo)</text>
+  <rect x="723" y="261" width="184" height="15" fill="#ffffff"/>
+  <text x="815" y="271" text-anchor="middle" font-size="10" fill="#666666">delivered on next dispatch()</text>
+
+  <!-- legend -->
+  <rect x="300" y="400" width="24" height="16" fill="#e8e8e8" stroke="#333333" stroke-width="1.5"/>
+  <text x="332" y="412" text-anchor="start" font-size="11" fill="#333333">normal execution</text>
+
+  <rect x="520" y="400" width="24" height="16" fill="#ffffff" stroke="#666666" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="552" y="412" text-anchor="start" font-size="11" fill="#333333">signal handler execution</text>
+
+  <line x1="770" y1="408" x2="810" y2="408" stroke="#666666" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-dashed)"/>
+  <text x="818" y="412" text-anchor="start" font-size="11" fill="#333333">deferred signal delivery</text>
+</svg>
