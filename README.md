@@ -17,6 +17,26 @@ Verified against the course's public test suite: 60/60.
 - Suspend and resume without losing thread state
 - Per-thread signal handlers, inherited from parent, with deferred delivery
 
+## Usage
+
+```c
+void worker(void *arg) {
+    /* ... */
+    thread_yield();
+}
+
+struct thread *t = thread_create(worker, arg);
+thread_add_runqueue(t);
+thread_start_threading();  /* returns once every thread has exited */
+```
+
+## Assumptions
+
+- Single-core, cooperative scheduling only (see Engineering trade-off below)
+- Targets xv6-riscv specifically: built against `kernel/types.h`, `user/user.h`, and xv6's `setjmp.h`
+- Depends on xv6's `jmp_buf` exposing a writable `sp` field — not portable to a standard/opaque `jmp_buf`
+- Exactly two signal numbers are supported (0 and 1), matching the fixed-size `sig_handler[2]` table
+
 ## Engineering trade-off
 
 The scheduler is purely cooperative — a thread that never yields is never preempted, since nothing drives the scheduler but explicit `thread_yield()` calls. Reasonable for a user-level package with no kernel support, but it means one misbehaving thread can starve the rest of the runqueue.
@@ -30,9 +50,10 @@ src/
   threads.c   thread lifecycle, scheduler, signal delivery
   threads.h   struct thread and public API
 docs/
-  DESIGN.md            implementation notes
-  thread-states.svg    state diagram
-  signal-timeline.svg  deferred signal delivery trace
+  DESIGN.md             implementation notes
+  thread-states.svg     state diagram
+  mechanism.svg         cooperative context switch, one round trip
+  signal-timeline.svg   deferred signal delivery trace
 ```
 
 ## License
